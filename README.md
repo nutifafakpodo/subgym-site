@@ -68,6 +68,9 @@ and its original content comes back.
 | `classes` | Classes in the dashboard picture |
 | `commission` | Pricing and FAQ wording: a monthly plan plus a share of each payment |
 | `careersInMenu` | Careers in the top menu (it always stays in the footer) |
+| `floatingIcons` | The gym icons drifting behind the page |
+| `slidingStrip` | The feature list sliding by under the first screen |
+| `tiltedPicture` | The dashboard picture leaning toward the pointer |
 
 In the HTML, `<template data-switch="name">` holds content that is off, and `data-until="name"`
 marks what stands in for it. Page titles and descriptions in `<head>` aren't switched.

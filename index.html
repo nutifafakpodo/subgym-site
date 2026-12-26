@@ -530,6 +530,25 @@
     .ticker ul[aria-hidden]{display:none}
     .visual{transition:none}
   }
+  /* a calmer page: one accent colour, straight pictures, tighter gaps */
+  .drift[hidden],.ticker[hidden]{display:none}
+  .sec{padding:72px 0}
+  .hero{padding:72px 0 64px}
+  .hero h1 .accent{animation:none}
+  .browser{transform:none}
+  .pass{animation:none}
+  .shift .now,.helps>div{--gym:var(--em);--gym2:var(--em)}
+  .shift>div.now{border-color:rgba(180,240,74,.32);background:rgba(180,240,74,.05)}
+  .gymsec .fi{background:rgba(180,240,74,.1);color:var(--em)}
+  .gymsec .step .n{background:rgba(180,240,74,.14);color:var(--em)}
+  .fcard p,.step p{font-size:15px;color:var(--muted2)}
+  .price.one{grid-template-columns:1fr;max-width:880px;margin-inline:auto}
+  .price.one .main-p{display:grid;grid-template-columns:1.25fr 1fr;gap:12px 48px;align-items:center;background:var(--card)}
+  .price.one ul{margin-top:20px}
+  .price.one .ask{display:grid;gap:14px;justify-items:start}
+  .fine a{color:inherit;text-underline-offset:3px}
+  @media(max-width:640px){.sec{padding:52px 0}.hero{padding:44px 0 40px}.price.one .main-p{grid-template-columns:1fr;gap:26px}}
+
   /* before / after, and who it helps (gym-first page) */
   .shift{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .shift>div{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--card)}
@@ -675,7 +694,7 @@
             <div class="scan"><div>pass_7Qm2…Xk</div><b>Check in</b></div>
             <div class="admit">
               <span class="tick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <div><small>ADMITTED</small><b>Kwame Mensah</b><em>Monthly Elite · renews 15 Oct</em></div>
+              <div><small>ADMITTED</small><b>Kwame Mensah</b><em>Monthly Elite · renews 15 Jan</em></div>
             </div>
             <div class="today">
               <div><span>Ama Owusu · Day pass</span><span class="in">In · 06:12</span></div>
@@ -1086,8 +1105,8 @@
       <template data-switch="sellers"><p>No hardware to buy and nothing to install. Gyms start with a free pilot; sellers and trainers pay only when they sell.</p></template>
       <p data-until="sellers">Try it free first. After that, one monthly fee. No turnstiles to buy and nothing to install.</p>
     </div>
-    <div class="price reveal">
-      <div class="main-p">
+    <div class="price one reveal">
+      <div class="main-p"><div>
         <span class="pill">Free 3-month pilot for gyms</span>
         <template data-switch="commission"><h3>Pay for what you use</h3></template><h3 data-until="commission">One monthly fee</h3>
         <p>Your price is agreed in writing before you go live.</p>
@@ -1099,13 +1118,12 @@
           <template data-switch="commission"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Each sale keeps the rate it was sold at</li></template>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>All tools included, no hardware</li>
         </ul>
-      </div>
-      <div class="side-p">
-        <div>
-          <h3>Ask for your price</h3>
-          <p>Tell us about your gym and we’ll give you a price. No obligation.</p>
         </div>
-        <a href="#start" class="btn btn-primary" style="justify-content:center">Book a free demo</a>
+        <div class="ask">
+          <h3 style="font-size:20px;margin:0">Ask for your price</h3>
+          <p>Tell us how many members you have and we’ll give you a price. No obligation.</p>
+          <a href="#start" class="btn btn-primary">Book a free demo</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1175,7 +1193,7 @@
             <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
             <p class="err" id="demoError" role="alert" hidden></p>
             <button type="submit" class="btn btn-primary">Request a demo</button>
-            <p class="fine">We only use these details to contact you about SubGym.</p>
+            <p class="fine">We only use these details to contact you about SubGym. Prefer email? <a href="mailto:sales@subgym.online">sales@subgym.online</a></p>
           </form>
 
           <div class="thanks" id="demoThanks" hidden>
@@ -1249,7 +1267,10 @@
     trust: false,          // "Safe for members, fair to partners"
     classes: false,        // Classes in the dashboard picture
     commission: false,     // pricing wording: monthly plan plus a share of payments
-    careersInMenu: false   // Careers in the top menu (it stays in the footer)
+    careersInMenu: false,  // Careers in the top menu (it stays in the footer)
+    floatingIcons: false,  // the gym icons drifting behind the page
+    slidingStrip: false,   // the feature list sliding by under the first screen
+    tiltedPicture: false   // the dashboard picture leaning toward the pointer
   };
   (function(){
     // Nested switches work too: a template opened here can hold another.
@@ -1257,6 +1278,8 @@
     var next = function(){ return Array.prototype.find.call(document.querySelectorAll('template[data-switch]'), function(x){ return SHOW[x.dataset.switch] && seen.indexOf(x) < 0; }); };
     while ((t = next())) { seen.push(t); t.replaceWith(t.content.cloneNode(true)); }
     document.querySelectorAll('[data-until]').forEach(function(el){ if (SHOW[el.dataset.until]) el.remove(); });
+    document.getElementById('drift').hidden = !SHOW.floatingIcons;
+    document.querySelector('.ticker').hidden = !SHOW.slidingStrip;
     // With only gyms on, "I run a" has one answer: gym.
     document.getElementById('demoType').hidden = !SHOW.sellers && !SHOW.trainers;
   })();
@@ -1451,7 +1474,7 @@
 
     var still = window.matchMedia('(prefers-reduced-motion: reduce)');
     var header = document.querySelector('header'), bar = document.getElementById('progress');
-    var visual = document.querySelector('.hero .visual');
+    var visual = SHOW.tiltedPicture ? document.querySelector('.hero .visual') : null;
     var mx = 0, my = 0, queued = false;
 
     function frame(){
