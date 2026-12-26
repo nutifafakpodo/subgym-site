@@ -50,6 +50,28 @@ Everything is in `index.html` — content, styles (a `<style>` block), and a lit
 - **Pricing** — deliberately gives no numbers ("commission-based, ask for your rate"); add
   rates once they're final.
 
+## Switches: what the site shows
+
+The site currently shows gym management only. Nothing was deleted: everything else is off in the
+`SHOW` settings near the bottom of `index.html`. Set a switch to `true`, commit and push to `main`,
+and its original content comes back.
+
+| Switch | Brings back |
+| --- | --- |
+| `fullGymSection` | The original hero wording and gym section (replaces the new Why / What you get sections) |
+| `audiences` | The three cards for gyms, sellers and trainers |
+| `sellers` | SubVendor: its section, menu and footer links, sign-in, form option, pricing and FAQ wording |
+| `trainers` | SubTrainer: its section, menu and footer links, sign-in and form option |
+| `memberApp` | The SubFit section and its menu link |
+| `builtForGhana` | "Made for how Ghana actually trains" |
+| `trust` | "Safe for members, fair to partners" |
+| `classes` | Classes in the dashboard picture |
+| `commission` | Pricing and FAQ wording: a monthly plan plus a share of each payment |
+| `careersInMenu` | Careers in the top menu (it always stays in the footer) |
+
+In the HTML, `<template data-switch="name">` holds content that is off, and `data-until="name"`
+marks what stands in for it. Page titles and descriptions in `<head>` aren't switched.
+
 ## Demo request form (Google Forms)
 
 The "Book a demo" form posts straight into the **"SubGym — Demo request"** Google Form

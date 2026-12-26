@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SubGym — Gym management software in Ghana | QR check-in &amp; mobile money</title>
-<meta name="description" content="Gym management software for Ghana: sell memberships and day passes, check members in with a QR code, take mobile money and card payments, and get found by members on the SubFit app. Book a free demo." />
+<meta name="description" content="Gym management software for Ghana. Members pay by mobile money or card, your front desk sees who has paid, and you see every payment in one place. Book a free demo." />
 <link rel="canonical" href="https://subgym.online/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0c0a" />
 <meta property="og:title" content="SubGym — Fill your gym. Run it from one screen." />
-<meta property="og:description" content="Memberships, day passes, QR check-in and mobile money payments for gyms in Ghana, plus a page on the SubFit app where members find and join you." />
+<meta property="og:description" content="Members pay by mobile money or card, your front desk sees who has paid, and you see every payment in one place." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://subgym.online/" />
 <meta property="og:site_name" content="SubGym" />
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="SubGym: Fill your gym. Run it from one screen." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="SubGym — Fill your gym. Run it from one screen." />
-<meta name="twitter:description" content="Memberships, day passes, QR check-in and mobile money payments for gyms in Ghana." />
+<meta name="twitter:description" content="Members pay by mobile money or card, your front desk sees who has paid, and you see every payment in one place." />
 <meta name="twitter:image" content="https://subgym.online/og.png" />
 <script type="application/ld+json">
 {
@@ -54,7 +54,7 @@
       "applicationSubCategory": "Gym management software",
       "operatingSystem": "Web browser",
       "url": "https://subgym.online/",
-      "description": "Gym management software for Ghana: memberships and day passes, QR check-in at the front desk, mobile money and card payments, payouts, and a gym page on the SubFit member app.",
+      "description": "Gym management software for Ghana: memberships and day passes, QR check-in at the front desk, mobile money and card payments, and earnings in one place.",
       "areaServed": { "@type": "Country", "name": "Ghana" },
       "publisher": { "@id": "https://subgym.online/#org" }
     }
@@ -530,6 +530,22 @@
     .ticker ul[aria-hidden]{display:none}
     .visual{transition:none}
   }
+  /* before / after, and who it helps (gym-first page) */
+  .shift{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .shift>div{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--card)}
+  .shift .now{border-color:rgba(59,130,246,.4);background:linear-gradient(150deg,rgba(59,130,246,.14),rgba(59,130,246,.02) 60%)}
+  .shift h3{font-size:19px;margin-bottom:16px}
+  .shift ul{list-style:none;display:grid;gap:13px}
+  .shift li{display:flex;gap:11px;font-size:15.5px;color:var(--muted2)}
+  .shift li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--muted)}
+  .shift .now li{color:var(--ink)}
+  .shift .now li svg{color:var(--gym2)}
+  .helps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .helps>div{border-top:2px solid var(--gym);padding:22px 8px 0 0}
+  .helps h3{font-size:19px;margin-bottom:10px}
+  .helps p{font-size:15.5px;color:var(--muted2)}
+  @media(max-width:980px){.helps{grid-template-columns:1fr}}
+  @media(max-width:640px){.shift{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.className += ' js';</script>
 </head>
@@ -595,21 +611,23 @@
       SubGym
     </a>
     <nav class="navlinks" id="nav">
-      <a href="#gyms">For gyms</a>
-      <a href="#sellers">For sellers</a>
-      <a href="#trainers">For trainers</a>
-      <a href="#members">Members</a>
+      <template data-switch="fullGymSection"><a href="#gyms">For gyms</a></template><a data-until="fullGymSection" href="#why">Why SubGym</a>
+      <a data-until="fullGymSection" href="#gyms">What you get</a>
+      <a data-until="fullGymSection" href="#start-steps">How it works</a>
+      <template data-switch="sellers"><a href="#sellers">For sellers</a></template>
+      <template data-switch="trainers"><a href="#trainers">For trainers</a></template>
+      <template data-switch="memberApp"><a href="#members">Members</a></template>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="/careers/">Careers</a>
+      <template data-switch="careersInMenu"><a href="/careers/">Careers</a></template>
     </nav>
     <div class="navcta">
       <details class="signin" id="signin">
         <summary class="btn btn-ghost">Sign in</summary>
         <div class="signin-menu">
           <a href="https://gyms.subgym.online/sign-in"><i style="background:var(--gym)"></i><span><b>SubGym</b><small>Gym owners and front desks</small></span></a>
-          <a href="https://vendors.subgym.online/sign-in"><i style="background:var(--shop)"></i><span><b>SubVendor</b><small>Fitness stores and sellers</small></span></a>
-          <a href="https://trainers.subgym.online/sign-in"><i style="background:var(--coach)"></i><span><b>SubTrainer</b><small>Personal trainers</small></span></a>
+          <template data-switch="sellers"><a href="https://vendors.subgym.online/sign-in"><i style="background:var(--shop)"></i><span><b>SubVendor</b><small>Fitness stores and sellers</small></span></a></template>
+          <template data-switch="trainers"><a href="https://trainers.subgym.online/sign-in"><i style="background:var(--coach)"></i><span><b>SubTrainer</b><small>Personal trainers</small></span></a></template>
           <hr />
           <a href="https://app.subgym.online"><i style="background:var(--em)"></i><span><b>SubFit</b><small>Members: find a gym, join, check in</small></span></a>
         </div>
@@ -628,11 +646,13 @@
   <div class="wrap hero-grid">
     <div>
       <span class="pill">Gym management software for Ghana</span>
-      <h1>Fill your gym. <span class="accent">Run it from one screen.</span></h1>
-      <p class="lead">Sell memberships and day passes, check members in with a QR code, and get paid by mobile money or card. Members find your gym on SubFit.</p>
+      <template data-switch="fullGymSection"><h1>Fill your gym. <span class="accent">Run it from one screen.</span></h1></template>
+      <h1 data-until="fullGymSection">Know who has paid. <span class="accent">Run your gym from one screen.</span></h1>
+      <template data-switch="fullGymSection"><p class="lead">Sell memberships and day passes, check members in with a QR code, and get paid by mobile money or card. Members find your gym on SubFit.</p></template>
+      <p class="lead" data-until="fullGymSection">SubGym is gym management software for Ghana. Members pay by mobile money or card, your front desk sees it straight away, and you see every payment in one place.</p>
       <div class="hero-cta">
         <a href="#start" data-demo="gym" class="btn btn-primary">Book a free demo <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="#gyms" class="btn btn-ghost">See how it works</a>
+        <a href="#gyms" class="btn btn-ghost">See what you get</a>
       </div>
       <div class="ticks">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>No turnstiles needed</span>
@@ -647,7 +667,7 @@
         <div class="app">
           <div class="side">
             <div class="brand"><i></i>SubGym</div>
-            <span>Overview</span><span class="on">Front desk</span><span>Members</span><span>Classes</span><span>Plans &amp; pricing</span><span>Reports</span>
+            <span>Overview</span><span class="on">Front desk</span><span>Members</span><template data-switch="classes"><span>Classes</span></template><span>Plans &amp; pricing</span><span>Earnings</span>
           </div>
           <div class="main">
             <div class="mh">Front desk</div>
@@ -678,9 +698,10 @@
 </section>
 
 <div class="ticker" aria-label="What gyms get with SubGym">
-  <div class="track"><ul><li><svg style="color:#b4f04a"><use href="#i-qr-code"/></svg>Check in with a QR code</li><li><svg style="color:#60a5fa"><use href="#i-credit-card"/></svg>Card &amp; mobile money</li><li><svg style="color:#b4f04a"><use href="#i-calendar-check"/></svg>Monthly, quarterly and annual plans</li><li><svg style="color:#60a5fa"><use href="#i-timer"/></svg>Day passes</li><li><svg style="color:#b4f04a"><use href="#i-users"/></svg>Front-desk staff accounts</li><li><svg style="color:#60a5fa"><use href="#i-wallet"/></svg>Payouts to mobile money or bank</li><li><svg style="color:#b4f04a"><use href="#i-snowflake"/></svg>Freeze a membership</li><li><svg style="color:#60a5fa"><use href="#i-gift"/></svg>A birthday day pass</li></ul><ul aria-hidden="true"><li><svg style="color:#b4f04a"><use href="#i-qr-code"/></svg>Check in with a QR code</li><li><svg style="color:#60a5fa"><use href="#i-credit-card"/></svg>Card &amp; mobile money</li><li><svg style="color:#b4f04a"><use href="#i-calendar-check"/></svg>Monthly, quarterly and annual plans</li><li><svg style="color:#60a5fa"><use href="#i-timer"/></svg>Day passes</li><li><svg style="color:#b4f04a"><use href="#i-users"/></svg>Front-desk staff accounts</li><li><svg style="color:#60a5fa"><use href="#i-wallet"/></svg>Payouts to mobile money or bank</li><li><svg style="color:#b4f04a"><use href="#i-snowflake"/></svg>Freeze a membership</li><li><svg style="color:#60a5fa"><use href="#i-gift"/></svg>A birthday day pass</li></ul></div>
+  <div class="track"><ul><li><svg style="color:#b4f04a"><use href="#i-qr-code"/></svg>Check in with a QR code</li><li><svg style="color:#60a5fa"><use href="#i-credit-card"/></svg>Card &amp; mobile money</li><li><svg style="color:#b4f04a"><use href="#i-calendar-check"/></svg>Monthly, quarterly and annual plans</li><li><svg style="color:#60a5fa"><use href="#i-timer"/></svg>Day passes</li><li><svg style="color:#b4f04a"><use href="#i-users"/></svg>Front-desk staff accounts</li><li><svg style="color:#60a5fa"><use href="#i-wallet"/></svg>Payouts to mobile money or bank</li><li><svg style="color:#b4f04a"><use href="#i-snowflake"/></svg>Freeze a membership</li><template data-switch="fullGymSection"><li><svg style="color:#60a5fa"><use href="#i-gift"/></svg>A birthday day pass</li></template></ul><ul aria-hidden="true"><li><svg style="color:#b4f04a"><use href="#i-qr-code"/></svg>Check in with a QR code</li><li><svg style="color:#60a5fa"><use href="#i-credit-card"/></svg>Card &amp; mobile money</li><li><svg style="color:#b4f04a"><use href="#i-calendar-check"/></svg>Monthly, quarterly and annual plans</li><li><svg style="color:#60a5fa"><use href="#i-timer"/></svg>Day passes</li><li><svg style="color:#b4f04a"><use href="#i-users"/></svg>Front-desk staff accounts</li><li><svg style="color:#60a5fa"><use href="#i-wallet"/></svg>Payouts to mobile money or bank</li><li><svg style="color:#b4f04a"><use href="#i-snowflake"/></svg>Freeze a membership</li><template data-switch="fullGymSection"><li><svg style="color:#60a5fa"><use href="#i-gift"/></svg>A birthday day pass</li></template></ul></div>
 </div>
 
+<template data-switch="audiences">
 <!-- TWO AUDIENCES -->
 <section class="sec" style="padding-top:40px">
   <div class="wrap">
@@ -721,7 +742,9 @@
     </div>
   </div>
 </section>
+</template>
 
+<template data-switch="fullGymSection">
 <!-- FOR GYMS -->
 <section class="sec gymsec" id="gyms" style="background:linear-gradient(180deg,transparent,rgba(18,22,18,.6))">
   <div class="wrap">
@@ -754,7 +777,78 @@
     </div>
   </div>
 </section>
+</template>
 
+<div data-until="fullGymSection">
+<!-- WHY: what we want for gyms -->
+<section class="sec" id="why" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <h2>Running a gym shouldn’t mean chasing receipts</h2>
+      <p>We want every gym in Ghana to know who has paid, get paid on time, and spend less of the day on admin.</p>
+    </div>
+    <div class="shift reveal">
+      <div>
+        <h3>How many gyms do it today</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Members pay at a counter, then carry a receipt to the gym</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Payments sit in a notebook, WhatsApp or mobile money screenshots</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Staff check by eye who is still active</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Expired memberships go unnoticed</span></li>
+        </ul>
+      </div>
+      <div class="now">
+        <h3>With SubGym</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Members pay by mobile money or card, and the gym sees it straight away</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every payment is saved with the member, the plan and the date</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The front desk sees “admitted”, or the reason why not</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>You can see whose membership is ending soon</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT: the product and what a gym gets -->
+<section class="sec gymsec" id="gyms" style="background:linear-gradient(180deg,transparent,rgba(18,22,18,.6))">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <h2>What your gym gets</h2>
+      <p>SubGym is one system for your members, payments and front desk. It runs in the browser on a laptop, tablet or phone.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="fcard"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4" stroke-linecap="round"/></svg></div><h3>Take payments</h3><p>Send a mobile money prompt or payment link from the desk. Members can also pay from their own phone.</p></div>
+      <div class="fcard"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5" stroke-linecap="round"/></svg></div><h3>Keep track of members</h3><p>See who is active, ending soon or expired. Freeze or extend a membership when you need to.</p></div>
+      <div class="fcard"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></div><h3>Check members in</h3><p>Scan a member’s QR pass or type their code. No turnstiles needed.</p></div>
+      <div class="fcard"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4" stroke-linecap="round"/></svg></div><h3>Set your own plans</h3><p>Day passes, monthly, quarterly and annual plans, at the prices you choose.</p></div>
+      <div class="fcard"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18" stroke-linecap="round"/><path d="m7 15 4-4 3 3 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>See your earnings</h3><p>Every sale and refund in one list, with what you’ve earned and what has been paid out to you.</p></div>
+      <div class="fcard"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg></div><h3>Give staff the right access</h3><p>Front-desk staff check people in and take payments. Only owners see revenue.</p></div>
+    </div>
+
+    <div class="subhead reveal" style="font-size:28px;margin-top:88px">Why it helps</div>
+    <div class="helps reveal">
+      <div><h3>For you, the owner</h3><p>You know what came in this month without counting receipts. You can check on your gym when you aren’t there.</p></div>
+      <div><h3>For your front desk</h3><p>No arguments about who has paid. Staff scan, get an answer, and move on to the next person.</p></div>
+      <div><h3>For your members</h3><p>They pay the way they already do, in a few taps. There’s no paper receipt to carry or lose.</p></div>
+    </div>
+
+    <div class="subhead reveal" id="start-steps" style="font-size:28px;margin-top:88px;scroll-margin-top:90px">How it works</div>
+    <div class="steps four reveal">
+      <div class="step"><div class="n">1</div><h3>Book a demo</h3><p>We show you SubGym and answer your questions.</p></div>
+      <div class="step"><div class="n">2</div><h3>We set you up</h3><p>We check your documents and add your plans with you.</p></div>
+      <div class="step"><div class="n">3</div><h3>Bring your members</h3><p>Upload the members you already have. They aren’t charged again.</p></div>
+      <div class="step"><div class="n">4</div><h3>Start taking payments</h3><p>Members pay, staff check them in, and you see it all.</p></div>
+    </div>
+    <div class="reveal" style="margin-top:26px">
+      <a href="#start" data-demo="gym" class="btn btn-primary">Book a free demo</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<template data-switch="sellers">
 <!-- FOR SELLERS -->
 <section class="sec shopsec" id="sellers">
   <div class="wrap">
@@ -820,6 +914,9 @@
 </section>
 
 <!-- FOR TRAINERS -->
+</template>
+
+<template data-switch="trainers">
 <section class="sec coachsec" id="trainers" style="background:linear-gradient(180deg,transparent,rgba(18,22,18,.6))">
   <div class="wrap">
     <div class="seller-top">
@@ -886,6 +983,9 @@
 </section>
 
 <!-- MEMBERS BRING THE DEMAND -->
+</template>
+
+<template data-switch="memberApp">
 <section class="band" id="members">
   <div class="wrap sec band-grid">
     <div class="reveal">
@@ -935,7 +1035,9 @@
     </div>
   </div>
 </section>
+</template>
 
+<template data-switch="builtForGhana">
 <!-- WHY GHANA -->
 <section class="sec" id="ghana">
   <div class="wrap">
@@ -952,7 +1054,9 @@
     </div>
   </div>
 </section>
+</template>
 
+<template data-switch="trust">
 <!-- TRUST -->
 <section class="sec trustsec" id="trust" style="padding-top:20px">
   <div class="wrap">
@@ -971,31 +1075,35 @@
     </div>
   </div>
 </section>
+</template>
 
 <!-- PRICING -->
 <section class="sec" id="pricing" style="padding-top:20px">
   <div class="wrap">
     <div class="sechead center reveal">
       <span class="eyebrow">Pricing</span>
-      <h2>Simple pricing that grows with you</h2>
-      <p>No hardware to buy and nothing to install. Gyms start with a free pilot; sellers and trainers pay only when they sell.</p>
+      <h2>Simple pricing for your gym</h2>
+      <template data-switch="sellers"><p>No hardware to buy and nothing to install. Gyms start with a free pilot; sellers and trainers pay only when they sell.</p></template>
+      <p data-until="sellers">Try it free first. After that, one monthly fee. No turnstiles to buy and nothing to install.</p>
     </div>
     <div class="price reveal">
       <div class="main-p">
         <span class="pill">Free 3-month pilot for gyms</span>
-        <h3>Pay for what you use</h3>
+        <template data-switch="commission"><h3>Pay for what you use</h3></template><h3 data-until="commission">One monthly fee</h3>
         <p>Your price is agreed in writing before you go live.</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Gyms: a monthly plan by size plus a small share of each payment. No monthly fee for the first 3 months</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Sellers and trainers: a share of each sale only</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Each sale keeps the rate it was sold at</li>
+          <template data-switch="commission"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Gyms: a monthly plan by size plus a small share of each payment. No monthly fee for the first 3 months</li></template><li data-until="commission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>No monthly fee for the first 3 months</li>
+          <li data-until="commission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Then one monthly fee, based on the size of your gym</li>
+          <li data-until="commission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Mobile money and card charges are explained before you start</li>
+          <template data-switch="sellers"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Sellers and trainers: a share of each sale only</li></template>
+          <template data-switch="commission"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Each sale keeps the rate it was sold at</li></template>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>All tools included, no hardware</li>
         </ul>
       </div>
       <div class="side-p">
         <div>
-          <h3>Ask for your rate</h3>
-          <p>Tell us about your business and we’ll give you a price. No obligation.</p>
+          <h3>Ask for your price</h3>
+          <p>Tell us about your gym and we’ll give you a price. No obligation.</p>
         </div>
         <a href="#start" class="btn btn-primary" style="justify-content:center">Book a free demo</a>
       </div>
@@ -1008,17 +1116,21 @@
   <div class="wrap">
     <div class="sechead center reveal">
       <span class="eyebrow">FAQ</span>
-      <h2>Questions gyms, sellers and trainers ask</h2>
+      <template data-switch="sellers"><h2>Questions gyms, sellers and trainers ask</h2></template><h2 data-until="sellers">Questions gym owners ask</h2>
     </div>
     <div class="faq reveal">
       <details><summary>Do I need turnstiles or special hardware?</summary><p>No. Your front desk runs SubGym in a browser. Staff scan the member’s QR pass with a plug-in scanner, or type the code.</p></details>
-      <details><summary>What does it cost?</summary><p>Gyms pay a monthly plan by size plus a small share of each payment, with no monthly fee for the first 3 months. Sellers and trainers pay a share of each sale only. Book a demo for your price.</p></details>
+      <template data-switch="commission"><details><summary>What does it cost?</summary><p>Gyms pay a monthly plan by size plus a small share of each payment, with no monthly fee for the first 3 months. Sellers and trainers pay a share of each sale only. Book a demo for your price.</p></details></template>
+      <details data-until="commission"><summary>What does it cost?</summary><p>Nothing for the first 3 months. After that you pay one monthly fee, based on the size of your gym. We agree it in writing before you go live.</p></details>
       <details><summary>Can walk-ins pay at the front desk?</summary><p>Yes. Send a mobile money prompt or payment link to their phone, then check them in.</p></details>
+      <details data-until="fullGymSection"><summary>What about members who pay cash?</summary><p>SubGym takes mobile money and card. It doesn’t record cash yet, so tell us how you handle it today and we’ll plan it with you in the demo.</p></details>
       <details><summary>Can my front-desk staff use it without seeing everything?</summary><p>Yes. Staff check members in and take payments. Revenue, pricing and payouts stay with the owner.</p></details>
       <details><summary>What if a member travels or gets injured?</summary><p>They freeze their membership in SubFit, or you do. Their next check-in unfreezes it and adds the paused days back.</p></details>
       <details><summary>When do I get paid?</summary><p>A few days after each sale, to your mobile money or bank account. A new payout account waits 72 hours, for safety.</p></details>
-      <details><summary>How do I get listed?</summary><p>Book a demo and send your business documents (trainers: certificates). Once we’ve checked them, you’re live on SubFit.</p></details>
-      <details><summary>What’s available now, and what’s coming soon?</summary><p>Gyms can start now: memberships, day passes, check-in and desk payments. The store, trainer plans, classes and referrals are coming soon.</p></details>
+      <template data-switch="fullGymSection"><details><summary>How do I get listed?</summary><p>Book a demo and send your business documents (trainers: certificates). Once we’ve checked them, you’re live on SubFit.</p></details></template>
+      <details data-until="fullGymSection"><summary>How do we get started?</summary><p>Book a demo. We check your business documents, set up your account, and help you bring over the members you already have.</p></details>
+      <template data-switch="sellers"><details><summary>What’s available now, and what’s coming soon?</summary><p>Gyms can start now: memberships, day passes, check-in and desk payments. The store, trainer plans, classes and referrals are coming soon.</p></details></template>
+      <details data-until="sellers"><summary>Can I bring over the members I already have?</summary><p>Yes. Add them one at a time or upload a list with their plan and end date. They aren’t charged again.</p></details>
     </div>
   </div>
 </section>
@@ -1032,22 +1144,22 @@
         <div class="demo-copy">
           <span class="eyebrow">Get started</span>
           <h2>Book a demo</h2>
-          <p>Tell us about your business and we’ll show you SubGym.</p>
+          <p>Tell us about your gym and we’ll show you SubGym.</p>
           <ol class="next">
             <li>We call to find a time.</li>
-            <li>We show you your dashboard and your SubFit page.</li>
+            <li>We show you how payments, check-in and earnings work.</li>
             <li>Send your documents and go live.</li>
           </ol>
         </div>
 
         <div>
           <form id="demoForm" class="demo-form" novalidate hidden>
-            <div>
+            <div id="demoType">
               <div class="legend">I run a</div>
               <div class="choice" role="radiogroup" aria-label="I run a">
                 <label><input type="radio" name="type" value="gym" required checked /><span class="dot"></span>Gym</label>
-                <label><input type="radio" name="type" value="seller" /><span class="dot"></span>Fitness store / seller</label>
-                <label><input type="radio" name="type" value="trainer" /><span class="dot"></span>Personal trainer</label>
+                <template data-switch="sellers"><label><input type="radio" name="type" value="seller" /><span class="dot"></span>Fitness store / seller</label></template>
+                <template data-switch="trainers"><label><input type="radio" name="type" value="trainer" /><span class="dot"></span>Personal trainer</label></template>
               </div>
             </div>
             <div class="row">
@@ -1056,7 +1168,7 @@
             </div>
             <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@yourgym.com" /></label>
             <div class="row">
-              <label>Gym, business or trainer name<input name="business" autocomplete="organization" required placeholder="Iron Paradise" /></label>
+              <label><template data-switch="sellers">Gym, business or trainer name</template><span data-until="sellers">Gym or hotel name</span><input name="business" autocomplete="organization" required placeholder="Iron Paradise" /></label>
               <label><span>City or town <small>(optional)</small></span><input name="city" autocomplete="address-level2" placeholder="Accra" /></label>
             </div>
             <label><span>Anything we should know? <small>(optional)</small></span><textarea name="message" placeholder="e.g. We have 120 members and two front-desk staff."></textarea></label>
@@ -1073,9 +1185,9 @@
           </div>
 
           <div class="fallback" id="demoFallback">
-            <a href="mailto:sales@subgym.online?subject=List%20my%20gym%20on%20SubGym" class="btn btn-primary" style="font-size:16px;padding:14px 26px">List your gym</a>
-            <a href="mailto:sales@subgym.online?subject=Sell%20on%20SubGym" class="btn btn-ghost" style="font-size:16px;padding:14px 26px">Become a seller</a>
-            <a href="mailto:sales@subgym.online?subject=Sell%20plans%20on%20SubTrainer" class="btn btn-ghost" style="font-size:16px;padding:14px 26px">Sell training plans</a>
+            <a href="mailto:sales@subgym.online?subject=List%20my%20gym%20on%20SubGym" class="btn btn-primary" style="font-size:16px;padding:14px 26px">Book a demo</a>
+            <template data-switch="sellers"><a href="mailto:sales@subgym.online?subject=Sell%20on%20SubGym" class="btn btn-ghost" style="font-size:16px;padding:14px 26px">Become a seller</a></template>
+            <template data-switch="trainers"><a href="mailto:sales@subgym.online?subject=Sell%20plans%20on%20SubTrainer" class="btn btn-ghost" style="font-size:16px;padding:14px 26px">Sell training plans</a></template>
           </div>
         </div>
       </div>
@@ -1092,9 +1204,10 @@
       SubGym
     </div>
     <div class="foot-links">
-      <a href="#gyms">For gyms</a>
-      <a href="#sellers">For sellers</a>
-      <a href="#trainers">For trainers</a>
+      <template data-switch="fullGymSection"><a href="#gyms">For gyms</a></template><a data-until="fullGymSection" href="#why">Why SubGym</a>
+      <a data-until="fullGymSection" href="#gyms">What you get</a>
+      <template data-switch="sellers"><a href="#sellers">For sellers</a></template>
+      <template data-switch="trainers"><a href="#trainers">For trainers</a></template>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="#start">Book a demo</a>
@@ -1111,14 +1224,43 @@
     </div>
     <div class="foot-apps" style="border-top:0;padding-top:0">
       <span>Sign in</span>
-      <a href="https://gyms.subgym.online/sign-in">SubGym</a>
-      <a href="https://vendors.subgym.online/sign-in">SubVendor</a>
-      <a href="https://trainers.subgym.online/sign-in">SubTrainer</a>
-      <a href="https://app.subgym.online">SubFit</a>
+      <a href="https://gyms.subgym.online/sign-in">Gyms</a>
+      <template data-switch="sellers"><a href="https://vendors.subgym.online/sign-in">SubVendor</a></template>
+      <template data-switch="trainers"><a href="https://trainers.subgym.online/sign-in">SubTrainer</a></template>
+      <a href="https://app.subgym.online">Members (SubFit)</a>
     </div>
   </div>
 </footer>
 
+<script>
+  // ── What the site shows ────────────────────────────────────────────
+  // Nothing here was deleted. Each switch brings back the original content:
+  // set it to true, commit and push. Content marked data-switch="name" stays
+  // out of the page while its switch is off; content marked
+  // data-until="name" stands in for it and goes away when it comes on.
+  // README.md lists what each one brings back.
+  var SHOW = {
+    fullGymSection: false, // the original hero wording and gym section
+    audiences: false,      // the gyms / sellers / trainers cards
+    sellers: false,        // SubVendor: section, links, form option
+    trainers: false,       // SubTrainer: section, links, form option
+    memberApp: false,      // the SubFit section
+    builtForGhana: false,  // "Made for how Ghana actually trains"
+    trust: false,          // "Safe for members, fair to partners"
+    classes: false,        // Classes in the dashboard picture
+    commission: false,     // pricing wording: monthly plan plus a share of payments
+    careersInMenu: false   // Careers in the top menu (it stays in the footer)
+  };
+  (function(){
+    // Nested switches work too: a template opened here can hold another.
+    var t, seen = [];
+    var next = function(){ return Array.prototype.find.call(document.querySelectorAll('template[data-switch]'), function(x){ return SHOW[x.dataset.switch] && seen.indexOf(x) < 0; }); };
+    while ((t = next())) { seen.push(t); t.replaceWith(t.content.cloneNode(true)); }
+    document.querySelectorAll('[data-until]').forEach(function(el){ if (SHOW[el.dataset.until]) el.remove(); });
+    // With only gyms on, "I run a" has one answer: gym.
+    document.getElementById('demoType').hidden = !SHOW.sellers && !SHOW.trainers;
+  })();
+</script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
   // mobile menu
@@ -1133,7 +1275,7 @@
   })();
   // SubFit phone QR badge (5×5)
   (function(){
-    var q = document.getElementById('qrBadge'), p = "1110101101001011010110010";
+    var q = document.getElementById('qrBadge'); if (!q) return; var p = "1110101101001011010110010";
     for (var i = 0; i < 25; i++) { var s = document.createElement('i'); if (p[i] === '1') s.className = 'on'; q.appendChild(s); }
   })();
   // ── The apps ───────────────────────────────────────────────────────
@@ -1281,7 +1423,7 @@
       coach: ['biceps-flexed','clipboard-list','apple','salad','medal','footprints','banana','carrot','egg','sandwich','badge-check'],
       fit: ['qr-code','scan-line','smartphone','droplet','zap','activity','star','map-pin','bell','ticket','users']
     };
-    var ORDER = ['gym','shop','coach','fit'];
+    var ORDER = ['gym','shop','coach','fit'].filter(function(k){ return k === 'shop' ? SHOW.sellers : k === 'coach' ? SHOW.trainers : true; });
     // Spread evenly: one icon per cell of an 8 × 7 grid, nudged off-centre
     // by a fixed pseudo-random amount (the same layout on every visit). On
     // phones half of them show, in a checkerboard.
@@ -1289,7 +1431,7 @@
     function rand(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
     var COLS = 8, ROWS = 7, ICONS = [], used = { gym: 0, shop: 0, coach: 0, fit: 0 };
     for (var row = 0; row < ROWS; row++) for (var col = 0; col < COLS; col++) {
-      var n = row * COLS + col, kind = ORDER[(col + row * 3) % 4], set = SETS[kind];
+      var n = row * COLS + col, kind = ORDER[(col + row * 3) % ORDER.length], set = SETS[kind];
       ICONS.push([set[used[kind]++ % set.length], kind,
         ((col + 0.15 + rand() * 0.7) / COLS * 100).toFixed(1), ((row + 0.1 + rand() * 0.8) / ROWS * 100).toFixed(1),
         Math.round(22 + rand() * 26), +(0.25 + rand() * 0.75).toFixed(2), (row + col) % 2]);
